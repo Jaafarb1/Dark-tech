@@ -1,163 +1,356 @@
-:root {
-  --bg: #0b0f14;
-  --panel: #121923;
-  --ink: #d6dfe9;
-  --muted: #8696aa;
-  --line: #243142;
-  --accent: #4cc9f0;
-  --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprint 3 | Jaafar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="site-title" href="index.html">Jaafar</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="sprint1.html">Sprint 1</a>
+    <a href="sprint2.html">Sprint 2</a>
+    <a href="sprint3.html" aria-current="page">Sprint 3</a>
+    <a href="sprint4.html">Sprint 4</a>
+  </nav>
+</header>
+<main>
+<h1>Sprint 3</h1>
+<p class="lead">Een dashboard bouwen op de YOLO-data en onderzoeken hoe we het gedrag van omstanders kunnen beïnvloeden.</p>
+<p>Rol in deze sprint: AI Engineer &amp; CT-lead.</p>
+
+<h2>Inleiding</h2>
+<p>Tijdens sprint 3 werkte ik aan analyseren, ontwerpen, realiseren en persoonlijk leiderschap. Mijn belangrijkste doel was om de verzamelde YOLO-data te gebruiken voor een dashboard dat iets toevoegt aan het bestaande camerasysteem. Daarnaast wilde ik onderzoeken hoe we met die informatie het gedrag van omstanders kunnen beïnvloeden. Ik kijk positief terug, omdat ik heb kunnen maken wat ik vooraf wilde.</p>
+<p>Hieronder staat de sprint in de volgorde waarin ik de stappen zette. Exacte datums van de afzonderlijke onderzoeken heb ik niet vastgelegd.</p>
+
+<ol>
+  <li><a href="#start">Start van de sprint</a></li>
+  <li><a href="#onderzoek">Onderzoek naar YOLO-data</a></li>
+  <li><a href="#ontwerp">Ontwerp van het dashboard</a></li>
+  <li><a href="#realisatie">Realisatie van het dashboard</a></li>
+  <li><a href="#feedback">Feedback en onderzoek naar omstanders</a></li>
+  <li><a href="#fieldtesting">Voorbereiding field testing</a></li>
+  <li><a href="#review">Sprintreview en opvolging</a></li>
+</ol>
+
+<h2 id="start">1. Start van de sprint</h2>
+<p>In de retrospective van sprint 2 had ik aangegeven dat ik mijn achterstand wilde inhalen, beter wilde plannen en mijn werk vaker in GitLab wilde vastleggen. Ik wilde minder lang blijven hangen in ideeën en meer tijd besteden aan het uitwerken ervan. Daarom verdeelde ik mijn werk over drie concrete issues, met doelen en acceptatiecriteria:</p>
+<ul>
+  <li>#36 Onderzoeken wat we kunnen doen met de verzamelde YOLO-data</li>
+  <li>#37 Het Surveillance Analysis Dashboard ontwikkelen met YOLO-data</li>
+  <li>#38 Onderzoeken hoe we het gedrag van omstanders kunnen beïnvloeden</li>
+</ul>
+<p>Aan het einde van de sprint stonden deze drie issues op Done. Dat laat zien dat ik mijn werkwijze heb aangepast, hoewel de field testing uit issue #38 nog niet is uitgevoerd.</p>
+
+<figure>
+  <img src="bestanden/gitlab.png" alt="GitLab-bord van sprint 3 met mijn issues 36, 37 en 38 in de kolom Closed">
+  <figcaption>Figuur 1. GitLab-bord met mijn issues #36, #37 en #38. De status Done is geen bewijs dat alle acceptatiecriteria zijn behaald.</figcaption>
+</figure>
+
+<h2 id="onderzoek">2. Onderzoek naar YOLO-data (issue #36)</h2>
+<p>Ik begon met uitzoeken welke gegevens we uit YOLO kunnen gebruiken. Een groepsgenoot werkte al aan persoonsdetectie en tracking, en ik wilde voorkomen dat mijn dashboard alleen dezelfde informatie zou herhalen. Daarom keek ik naar tracking-ID's, observatieduur, stops en bewegingen, en welke toepassingen daarmee mogelijk zijn. De feedback van Joël en Yuri over de meerwaarde van trackingstatistieken maakte mijn onderzoek scherper.</p>
+<p>YOLO en de tracker registreren wie er in beeld is en waar die persoon zich bevindt. Mijn dashboard brengt gegevens over langere tijd samen, zoals observatieduur en stops. Die informatie kunnen we inzetten als prikkel voor bezoekers, in plaats van alleen als technisch overzicht.</p>
+<p>Ik vergeleek drie richtingen: een surveillance dashboard, een systeem dat gedrag interpreteert en een overzicht van hoeveel het systeem over iemand weet. Daarbij keek ik naar technische haalbaarheid, de benodigde gegevens en de bijdrage aan het dark-aspect. Ik koos voor het dashboard, omdat we daarmee voortbouwen op de bestaande tracking zonder opnieuw persoonsdetectie te ontwikkelen. Een bewegende camera kan metingen beïnvloeden, dus we moeten voorzichtig zijn met conclusies over gedrag.</p>
+<p>Een belangrijk inzicht was dat het dashboard niet alleen voor ons als ontwikkelaars hoeft te zijn. Als we informatie zichtbaar maken voor bezoekers, kunnen we onderzoeken of omstanders anders reageren op iemand die wordt gevolgd. Dat is een concept voor verdere uitwerking en nog geen bewezen gedragsverandering.</p>
+
+<h2 id="ontwerp">3. Ontwerp van het dashboard</h2>
+<p>Om de werking duidelijk te maken, maakte ik een conceptueel stroomdiagram. Daarin zie je hoe camerabeelden via YOLO worden verwerkt en hoe de trackinggegevens gebruikt kunnen worden voor analyses en meldingen. Zo kon ik de taken van YOLO en van het dashboard goed uit elkaar houden.</p>
+
+<figure>
+  <img src="bestanden/stroomdiagram.png" alt="Stroomdiagram van camera naar YOLO, analyse en dashboard, met een voorbeeldmelding">
+  <figcaption>Figuur 2. Conceptuele datastroom van camera naar YOLO, analyse en dashboard. De meldingen zijn mogelijke uitbreidingen.</figcaption>
+</figure>
+
+<h2 id="realisatie">4. Realisatie van het dashboard (issue #37)</h2>
+<p>Bij de vormgeving koos ik voor een donkere uitstraling die past bij surveillance. Het camerabeeld is groot en de gegevens van de geselecteerde persoon staan ernaast, zodat bezoekers tegelijk zien wat de camera waarneemt en welke informatie het systeem over een persoon laat zien. Ik dacht ook na over meldingen en interacties die het gevoel van surveillance kunnen versterken.</p>
+<p>Ik bouwde het dashboard in Visual Studio Code, met HTML voor de structuur, CSS voor de vormgeving en JavaScript voor het tonen van de gegevens. Met Python en JSON werkte ik eerst met fictieve trackinggegevens. Zo kon ik mijn onderdeel ontwikkelen zonder te wachten op de echte data. Daarna hebben we het dashboard gekoppeld aan het bestaande systeem en de camera getest.</p>
+
+<figure>
+  <img src="bestanden/dashboard.png" alt="Het dashboard met camerabeeld links en de gegevens van de geselecteerde persoon rechts">
+  <figcaption>Figuur 3. Het gerealiseerde dashboard met persoons-ID, observatietijd, aantal stops, kleur jas, stilstandtijd en status. Op dit screenshot is de camera offline.</figcaption>
+</figure>
+
+<p>Omdat de blimpcamera niet altijd beschikbaar is, maakte ik ook een webcam-demomodus. Daarmee kan ik het dashboard laten werken met het livebeeld van mijn webcam. Deze demonstratie nam ik achteraf op, op 29 november 2026, dus na de sprintreview.</p>
+
+<figure>
+  <video controls muted playsinline preload="metadata" width="1600" height="1014">
+    <source src="bestanden/dashboard-demo.mp4" type="video/mp4">
+    Je browser kan deze video niet afspelen.
+  </video>
+  <figcaption>Video 1. Aanvullende demonstratie van het dashboard in webcam-demomodus, zonder geluid. Het livebeeld van mijn webcam verschijnt en een groen detectiekader volgt de persoon. De trackinggegevens rechts zijn gesimuleerd. In deze opname blijven die waarden gelijk, dus de video laat niet zien dat ze oplopen.</figcaption>
+</figure>
+
+<h3>De code, in de volgorde van de datastroom</h3>
+<p>De code volgt het stroomdiagram uit stap 3. Mijn Python-script speelt de rol van YOLO en de tracker, <code>data.json</code> is de YOLO-data in JSON uit het diagram, het JavaScript van het dashboard leest die data en toont ze, en het camerapaneel laat de live beeldstream zien. Onder elke uitleg kun je de code openen.</p>
+
+<h3>1. Fictieve trackingdata maken (data.py)</h3>
+<p>De echte YOLO-data was nog niet klaar, dus schreef ik een Python-script dat een gevolgde persoon simuleert. Elke seconde loopt de observatietijd op en is er 15 procent kans dat de persoon van status wisselt tussen lopen en stilstaan. Bij elke nieuwe stop gaat het aantal stops omhoog, en zolang iemand stilstaat loopt de stilstandtijd op. Na 60 seconden kiest het script een nieuwe persoon met een ander ID en een andere jaskleur. De gegevens gaan naar <code>data.json</code>. Ik schrijf daarbij eerst naar een tijdelijk bestand en vervang daarna pas het echte bestand, zodat het dashboard nooit een half geschreven bestand leest.</p>
+<details>
+<summary>Bekijk de code van data.py</summary>
+<pre><code>def new_person():
+    return {
+        "person_id": random.randint(1, 999),
+        "tracking_time": 0,
+        "jacket_color": random.choice(colors),
+        "stops": 0,
+        "standing_time": 0,
+        "status": "Lopend"
+    }
+
+while True:
+    # na 60 seconden een nieuwe persoon selecteren
+    if data["tracking_time"] &gt;= 60:
+        data = new_person()
+
+    # willekeurig wisselen tussen lopen en stilstaan
+    if random.random() &lt; 0.15:
+        if data["status"] == "Lopend":
+            data["status"] = "Stilstaand"
+            data["stops"] += 1
+        else:
+            data["status"] = "Lopend"
+
+    data["tracking_time"] += 1
+    if data["status"] == "Stilstaand":
+        data["standing_time"] += 1
+
+    # eerst naar een tijdelijk bestand schrijven, dan vervangen
+    temp_file = DATA_FILE.with_suffix(".tmp")
+    with open(temp_file, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4)
+    temp_file.replace(DATA_FILE)
+
+    time.sleep(1)</code></pre>
+</details>
+
+<h3>2. De data tonen (script.js)</h3>
+<p>Elke kaart in de HTML heeft een eigen id, bijvoorbeeld <code>tracking-time</code>. Het script haalt elke seconde <code>data.json</code> op en zet de waarden in die kaarten. Met <code>cache: "no-store"</code> zorg ik dat de browser geen oude versie van het bestand hergebruikt. De observatietijd in seconden zet ik om naar minuten en seconden, en bij het ID en de stops zet ik voorloopnullen neer.</p>
+<details>
+<summary>Bekijk de code van de kaart en van script.js</summary>
+<pre><code>&lt;div class="data-card"&gt;
+    &lt;i data-lucide="timer"&gt;&lt;/i&gt;
+    &lt;p&gt;Observatietijd&lt;/p&gt;
+    &lt;span class="value" id="tracking-time"&gt;-&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+<pre><code>function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remaining = seconds % 60;
+    return String(minutes).padStart(2, "0") + ":" +
+           String(remaining).padStart(2, "0");
 }
 
-* { box-sizing: border-box; }
+async function loadData() {
+    try {
+        const response = await fetch("data.json", { cache: "no-store" });
+        if (!response.ok) {
+            throw new Error("JSON-bestand niet beschikbaar");
+        }
+        const data = await response.json();
 
-html { font-size: 18px; }
-
-body {
-  margin: 0;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(rgba(76, 201, 240, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(76, 201, 240, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-  color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.65;
+        document.getElementById("tracking-time").textContent =
+            formatTime(data.tracking_time);
+        document.getElementById("stops").textContent =
+            String(data.stops).padStart(2, "0");
+        document.getElementById("status").textContent = data.status;
+        // en zo met de andere velden
+    } catch (error) {
+        console.error("Fout bij ophalen data:", error);
+    }
 }
 
-::selection { background: var(--accent); color: var(--bg); }
+loadData();
+setInterval(loadData, 1000);</code></pre>
+</details>
 
-header, main, footer {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+<h3>3. Kleuren en status</h3>
+<p>De kleurnaam uit het JSON-bestand, bijvoorbeeld "Wit", zet ik om naar een kleurcode voor het bolletje naast de jaskleur. Kent het script de kleur niet, dan wordt het bolletje grijs. De status krijgt ook een kleur: amber als iemand stilstaat en groen als iemand loopt.</p>
+<details>
+<summary>Bekijk de code van de kleuren</summary>
+<pre><code>const colors = {
+    blauw: "#477cbe",
+    zwart: "#090909",
+    wit: "#ffffff",
+    rood: "#ef4444"
+    // en nog een aantal kleuren
+};
+
+function updateColor(elementId, color) {
+    const dot = document.getElementById(elementId);
+    dot.style.backgroundColor =
+        colors[String(color).toLowerCase()] || "#8494a8";
 }
 
-header {
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
+const statusColor =
+    data.status.toLowerCase() === "stilstaand" ? "#eab65b" : "#4ade80";</code></pre>
+</details>
+
+<h3>4. De camera</h3>
+<p>Het camerabeeld is een MJPEG-stream. Ik maakte er een plek voor met een ip-adres en een streampoort. Zolang er geen URL is ingevuld, blijft het paneel op offline staan met de tekst dat het wacht op beeld. Valt de verbinding weg, dan toont het paneel weer de offline-melding en probeert het script na 5 seconden opnieuw te verbinden.</p>
+<details>
+<summary>Bekijk de code van de camera</summary>
+<pre><code>const CAMERA_URL = "";   // hier komen het ip-adres en de streampoort
+
+function connectCamera() {
+    if (!CAMERA_URL) {
+        cameraStatus.textContent = "● OFFLINE";
+        return;
+    }
+
+    cameraStatus.textContent = "● CONNECTING";
+
+    cameraFeed.onload = function () {
+        cameraFeed.hidden = false;
+        cameraPlaceholder.hidden = true;
+        cameraStatus.textContent = "● CONNECTED";
+    };
+
+    cameraFeed.onerror = function () {
+        cameraFeed.hidden = true;
+        cameraPlaceholder.hidden = false;
+        cameraStatus.textContent = "● OFFLINE";
+        setTimeout(connectCamera, 5000);   // na 5 seconden opnieuw
+    };
+
+    cameraFeed.src = CAMERA_URL;
+}</code></pre>
+</details>
+
+<h3>5. De indeling (CSS)</h3>
+<p>Het camerabeeld krijgt ongeveer 70 procent van de breedte en de gegevens staan ernaast in twee kolommen. De laatste kaart, de stilstandtijd, loopt over beide kolommen. Op een smal scherm komen camera en gegevens onder elkaar.</p>
+<details>
+<summary>Bekijk de CSS van de indeling</summary>
+<pre><code>.main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    gap: 24px;
+    align-items: start;
 }
 
-.site-title {
-  font-family: var(--mono);
-  font-size: 1.05rem;
-  font-weight: bold;
-  color: var(--ink);
-  text-decoration: none;
+.camera-container { width: 100%; height: 75vh; }
+
+.dashboard .data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.site-title::before {
-  content: ">";
-  margin-right: 0.6rem;
-  color: var(--accent);
-}
+.dashboard .data-card:last-child { grid-column: span 2; }
 
-.site-title::after {
-  content: "_";
-  margin-left: 0.15rem;
-  color: var(--accent);
-  animation: blink 1.1s steps(1) infinite;
-}
+@media (max-width: 900px) {
+    .main-layout { grid-template-columns: 1fr; }
+}</code></pre>
+</details>
 
-@keyframes blink { 50% { opacity: 0; } }
+<h3>Problemen en oplossingen</h3>
+<ul>
+  <li><strong>De YOLO-data was nog niet beschikbaar.</strong> Ik genereerde zelf fictieve data met Python en JSON, zodat ik het dashboard kon ontwikkelen en testen.</li>
+  <li><strong>Het dashboard was afhankelijk van de blimpcamera.</strong> Ik maakte een aparte webcam-demomodus, zodat ik het dashboard ook zonder blimp kan laten zien.</li>
+  <li><strong>De browser laadt data.json niet als je de pagina direct vanaf je schijf opent.</strong> Daarom draai ik het dashboard via een lokale HTTP-server met <code>python -m http.server 8000</code>.</li>
+  <li><strong>Het dashboard kon verouderde gegevens tonen.</strong> Ik schakelde caching uit met <code>cache: "no-store"</code>.</li>
+  <li><strong>Het dashboard kon een half geschreven JSON-bestand lezen.</strong> Ik schrijf nu eerst naar een tijdelijk bestand en vervang daarna het echte bestand.</li>
+</ul>
 
-@media (prefers-reduced-motion: reduce) {
-  .site-title::after { animation: none; }
-}
+<h3>Lokaal draaien en overleggen met mijn team</h3>
+<p>Het dashboard draait lokaal. Bij het opnieuw starten bleek dat ik eerst naar de juiste projectmap moest navigeren. Ik leerde hoe belangrijk het is om onderdelen los van elkaar te kunnen starten en testen. De screenshot en de video laten de interface en het livebeeld zien, maar bewijzen op zichzelf niet dat alle datavelden live worden bijgewerkt. Het dashboard is klaar voor gebruik binnen het project, de extra bezoekersinteracties moeten nog worden uitgewerkt.</p>
+<p>Tijdens het bouwen hield ik Djamal op de hoogte. Eerst vroeg ik hem om mijn verzamelde data bij issue #36 te bekijken. Later meldde ik dat het dashboard klaar was. Ik bood aan om meer YOLO-informatie toe te voegen als die beschikbaar zou komen, en vroeg of er ander werk was dat ik kon oppakken.</p>
 
-nav {
-  margin-top: 0.8rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  font-family: var(--mono);
-  font-size: 0.85rem;
-}
+<figure>
+  <img src="bestanden/bericht-djamal.png" alt="Mijn berichten aan Djamal over issue 36 en over het klaar zijn van het dashboard">
+  <figcaption>Figuur 4. Mijn berichten aan Djamal: de vraag om naar mijn onderzoek bij issue #36 te kijken en de melding dat het dashboard klaar is.</figcaption>
+</figure>
 
-nav a { color: var(--muted); text-decoration: none; }
-nav a:hover { color: var(--ink); }
-nav a[aria-current="page"] {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-}
+<h2 id="feedback">5. Feedback en onderzoek naar omstanders (issue #38)</h2>
+<p>Ik deelde mijn eerste schets van het dashboard in VS Code met Jikke. Daarbij had ik een plek gemaakt voor de livecamera, via ip-adres en streampoort, en de JSON-koppeling getest met gesimuleerde data. Jikke vond het prima dat ik het zo visueel liet zien en bewees dat het realistisch is. Toch vond hij de ideeën op dat moment belangrijker dan de code. Hij raadde aan om eerst een lowfi voorbeeld te maken dat snel aan te passen is, en om bij de meeting met Yuri goed uit te leggen hoe ik het project nog darker maak. Zijn vragen waren: wat maakt het eng dat bijgehouden wordt dat iemand zes keer is gestopt, waarom is het eng dat iemand een ID krijgt, en wat voegen deze statistieken toe aan de darkness van het project? Die vraag past bij wat ik in issue #38 onderzocht.</p>
 
-main { padding-top: 2.5rem; padding-bottom: 2rem; }
+<figure>
+  <img src="bestanden/bericht-jikke.png" alt="Mijn bericht aan Jikke over de dashboardschets en zijn feedback">
+  <figcaption>Figuur 5. Mijn bericht aan Jikke met de dashboardschets en zijn feedback over de ideeën en de darkness.</figcaption>
+</figure>
 
-h1, h2 { line-height: 1.25; }
-h1 { font-size: 2.4rem; letter-spacing: -0.02em; margin: 0 0 0.6rem; }
+<p>Joël vroeg mij hoe we met het dashboard het gedrag van omstanders kunnen beïnvloeden. Ook de feedback van Bas en Yuri hielp me om verder te kijken dan trackingstatistieken. Ik onderzocht daarom hoe zichtbare surveillance invloed kan hebben op de manier waarop mensen een gevolgde persoon beoordelen. Het bystander effect was daarbij een inspiratie om na te denken over verantwoordelijkheid en ingrijpen.</p>
+<p>Ik werkte drie concepten uit:</p>
+<ul>
+  <li>Concept 1, persoon uitlichten: een gevolgde persoon wordt zichtbaar uitgelicht met trackinginformatie.</li>
+  <li>Concept 2, omstanders laten beslissen: omstanders geven via een QR-code aan of ze willen ingrijpen.</li>
+  <li>Concept 3, gedrag opvallend presenteren: gebeurtenissen zoals meerdere stops worden duidelijk getoond, met een alternatieve verklaring om te laten zien dat een systeem geen intenties kan vaststellen.</li>
+</ul>
+<p>Concept 1 en 3 sluiten het beste aan op de bestaande interface. Concept 2 vraagt extra interactielogica en nemen we mee als mogelijke uitbreiding. De concepten zijn nog niet getest.</p>
 
-h2 {
-  font-size: 1.2rem;
-  margin: 2.4rem 0 0.5rem;
-  font-family: var(--mono);
-}
+<figure>
+  <img src="bestanden/conceptschetsen.png" alt="Conceptschetsen voor gedragsbeïnvloeding: persoon uitlichten, omstanders laten beslissen en gedrag opvallend presenteren, met het gerealiseerde dashboard eronder">
+  <figcaption>Figuur 6. Met AI ondersteunde conceptvisualisatie van drie mogelijke uitbreidingen. De getoonde stemmen, meldingen en camerabeelden zijn illustratief, geen testresultaten.</figcaption>
+</figure>
 
-h2::before { content: "# "; color: var(--accent); }
+<h2 id="fieldtesting">6. Voorbereiding field testing</h2>
+<p>Om de concepten verder te kunnen beoordelen, werkten we als groep het document Field Testing 102 uit. Daarin beschrijven we het provocatype aan de hand van zes kenmerken: gegrond, uitvergroot, dissonant, ervaarbaar, dialogisch en handelingsgericht. We willen onderzoeken of bezoekers merken dat iemand wordt gevolgd, of ze hun gedrag aanpassen en of de installatie gesprekken over privacy en surveillance oproept.</p>
+<p>De test vindt plaats in het atrium van het JMH. We willen minimaal twee gevolgde personen en zes omstanders interviewen met semigestructureerde vragen. Ik ben samen met Laurens ingedeeld bij de omstanders. Laurens is gespreksleider en ik ben notulist, dus mijn taak is om antwoorden en opvallende gedragingen vast te leggen. Voor de uitvoering moeten toestemming, vrijwillige deelname en privacy geregeld zijn. De testopzet is voorbereid, maar er zijn nog geen testresultaten.</p>
 
-h3 {
-  font-family: var(--mono);
-  font-size: 1rem;
-  margin: 2rem 0 0.4rem;
-}
+<h2 id="review">7. Sprintreview en opvolging</h2>
+<p>Tijdens de sprintreview van 26 november legde ik uit hoe we het dashboard kunnen gebruiken om verder te gaan dan alleen het volgen van personen. De opdrachtgever had nog zorgen over het dark-aspect van de installatie. We moeten duidelijker beschrijven wat bezoekers ervaren en hoe een eenvoudige toevoeging het concept bijzonderder kan maken. Een voorbeeld was het inzetten van een technische beperking als feature: bezoekers zouden bijvoorbeeld kunnen gaan zitten om niet gevolgd te worden.</p>
+<p>Ook de feedback van Bas over gedragsbeïnvloeding veranderde mijn ontwerp. Ik ben verder gaan kijken dan de gevolgde persoon en werkte ideeën uit waarbij omstanders kunnen reageren op de surveillance. Na de review wil ik deze ideeën vereenvoudigen en samen met Yuri bepalen welke prikkel het meeste toevoegt aan de bezoekerservaring.</p>
+<p>Ik maakte de notulen van de review, zodat we als groep weten wat er nog moet gebeuren. Daarin staan ook de technische vragen over de blimp en de afspraak om met Yuri te brainstormen. Je leest ze hier: <a href="bestanden/notulen-sprint-review-3.pdf">notulen sprint review 3 (pdf)</a>. De actiepunten uit de review waren:</p>
+<ul>
+  <li>Duidelijk beschrijven wat er tijdens de installatie gebeurt en wat bezoekers ervaren.</li>
+  <li>Een foto van de fysieke blimp delen met de opdrachtgever.</li>
+  <li>Terugkoppelen of autonoom vliegen mogelijk is.</li>
+  <li>Eenvoudige en effectieve darkere elementen bedenken.</li>
+  <li>Onderzoeken hoe we technische beperkingen als features kunnen inzetten.</li>
+  <li>Een brainstormsessie van 15 minuten met Yuri houden en de uitkomsten verwerken in het concept.</li>
+</ul>
+<p>Na de review nam ik zelf contact op met Yuri om een moment te plannen. Daarmee legde ik de feedback niet alleen vast, maar zette ik ook een eerste vervolgstap. De brainstorm is aangevraagd, een definitieve afspraak of uitkomst is nog niet bevestigd.</p>
 
-.lead { font-size: 1.1rem; color: var(--muted); margin-top: 0; }
+<figure>
+  <img src="bestanden/bericht-yuri.png" alt="Mijn bericht aan Yuri Westplat om een gesprek over het dark gedeelte te plannen">
+  <figcaption>Figuur 7. Mijn bericht aan Yuri om een brainstormmoment over het dark-gedeelte te plannen.</figcaption>
+</figure>
 
-a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+<h2>Mijn Creative Technologist skills</h2>
+<p><strong>Creatief en conceptueel denken.</strong> Ik bedacht verschillende manieren om trackinggegevens te gebruiken voor gedragsbeïnvloeding. Zo onderzocht ik hoe een melding over een gevolgde persoon omstanders kan laten nadenken over hun eigen rol en verantwoordelijkheid, en vergeleek ik de ideeën op haalbaarheid en aansluiting bij Dark Tech.</p>
+<p><strong>Visualiseren en prototypen.</strong> Met dashboardschetsen en een stroomdiagram maakte ik mijn ideeën concreet. Ik werkte de datastroom van camera naar YOLO en dashboard uit en ontwierp de interface met het camerabeeld naast de gegevens. Zo kon ik mijn concept beter overbrengen aan de groep en de opdrachtgever.</p>
+<p><strong>Technisch experimenteren.</strong> Ik combineerde HTML, CSS, JavaScript, Python en JSON tot een werkend prototype. Door eerst fictieve data te gebruiken kon ik de weergave zelfstandig ontwikkelen en testen. Daarna maakten we de koppeling met het bestaande systeem en testten we de camera. Tegen de technische problemen die ik onderweg tegenkwam, staan de oplossingen bij de realisatie hierboven.</p>
+<p><strong>Kritisch en iteratief ontwikkelen.</strong> Ik dacht na over het verschil tussen wat een camera waarneemt en wat een systeem daaruit kan afleiden. Een stop of beweging zegt niet automatisch iets over iemands intentie. De feedback van de sprintreview hielp me om verder te kijken dan een technisch werkend product, en daarom nam ik contact op met Yuri om samen nieuwe darkere elementen te bedenken. De bezoekersinteractie is nog een concept voor verdere uitwerking.</p>
 
-ul { padding-left: 1.2rem; }
-ol { padding-left: 1.4rem; }
+<h2>Persoonlijk leiderschap</h2>
+<p>Tijdens sprint 3 heb ik bewust gewerkt aan de verbeterpunten uit mijn vorige retrospective. Ik gebruikte GitLab vaker, verdeelde mijn werk over concrete issues en liet mijn groepsgenoten vaker weten hoe ver ik was.</p>
+<p>Als CT-lead probeerde ik meer initiatief te nemen. Ik maakte de notulen van de sprintreview, nam contact op met Yuri en dacht na over de vervolgstappen van ons project.</p>
+<p>Ik merk wel dat ik nog veel zelfstandig werk. Dat helpt me om technisch vooruit te komen, maar ik wil me verder ontwikkelen in samen keuzes maken en mijn groepsgenoten meer betrekken bij mijn werk.</p>
 
-.pager {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 3.5rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 0.9rem;
-}
+<h2>Ethische reflectie</h2>
+<p>Tijdens het ontwikkelen van het dashboard ging ik nadenken over hoe betrouwbaar surveillancegegevens zijn. Als iemand meerdere keren stilstaat, betekent dat niet automatisch dat die persoon zich verdacht gedraagt. Toch kan de manier waarop een systeem die informatie laat zien invloed hebben op hoe omstanders die persoon beoordelen.</p>
+<p>Dat vind ik interessant aan ons Dark Tech-project. Met de installatie willen we bezoekers bewust maken van hoeveel invloed technologie kan hebben op hun beeldvorming en gedrag. Daarbij vind ik het belangrijk dat we tijdens het testen zorgvuldig omgaan met privacy en toestemming.</p>
 
-.pager a {
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--panel);
-  text-decoration: none;
-}
+<h2>Reflectie</h2>
+<p>Ik ben tevreden over deze sprint, want ik heb gerealiseerd wat ik voor mezelf had gepland. Ik leerde om eerst te onderzoeken waarom een onderdeel nodig is en pas daarna te bepalen hoe ik het bouw. Werken met fictieve data hielp me om zelfstandig voortgang te maken. Ook leerde ik dat een technisch werkend dashboard niet automatisch betekent dat de installatie dark genoeg is. De ervaring van de bezoeker moet uiteindelijk centraal staan.</p>
 
-.pager a:hover { border-color: var(--accent); }
+<h2>Vooruitblik sprint 4</h2>
+<p>Volgende sprint wil ik me vooral ontwikkelen in samenwerken. Ik wil vaker samen met mijn groepsgenoten keuzes maken, werkzaamheden afstemmen en elkaar helpen bij het verbinden van de onderdelen. Daarnaast wil ik de brainstorm met Yuri gebruiken om samen een eenvoudige maar effectieve darkere toevoeging te bedenken. Mijn doel is om niet alleen mijn eigen onderdeel af te ronden, maar ook actiever bij te dragen aan het gezamenlijke eindresultaat.</p>
 
-footer {
-  padding-top: 1rem;
-  padding-bottom: 2.5rem;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.8rem;
-}
+<h2>Bewijsmateriaal</h2>
+<ul>
+  <li>Retrospective sprint 2 (Dark Tech, Eye In The Sky)</li>
+  <li>Onderzoek naar YOLO-data (#36)</li>
+  <li>Dashboard en stroomdiagram (#37)</li>
+  <li>Onderzoek naar gedragsbeïnvloeding en conceptschetsen (#38)</li>
+  <li>Gezamenlijk document Field Testing 102</li>
+  <li><a href="bestanden/notulen-sprint-review-3.pdf">Notulen sprint review 3</a> (26 november 2026)</li>
+  <li>GitLab-bord en berichten aan Djamal, Jikke en Yuri</li>
+  <li>Video 1: aanvullende demonstratie van het dashboard (29 november 2026)</li>
+</ul>
 
-img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+<!--
+Figuur 8: maak in GitLab een screenshot van je commits op de branch
+feature/surveillance-dashboard, zet hem in de map bestanden als commits.png
+en haal deze commentaarmarkeringen weg.
 
-figure { margin: 1.8rem 0; }
+<figure>
+  <img src="bestanden/commits.png" alt="GitLab-commits op de branch feature/surveillance-dashboard">
+  <figcaption>Figuur 8. Mijn commits op de branch feature/surveillance-dashboard.</figcaption>
+</figure>
+-->
 
-figcaption {
-  margin-top: 0.5rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-pre {
-  margin: 1rem 0;
-  padding: 1rem 1.1rem;
-  overflow-x: auto;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font-size: 0.78rem;
-  line-height: 1.55;
-}
-
-code { font-family: var(--mono); }
-p code, li code { color: var(--accent); }
-pre code { color: var(--ink); }
+<div class="pager"><a href="sprint2.html">Sprint 2</a><a href="sprint4.html">Sprint 4</a></div>
+</main>
+<footer>Jaafar, Digital Business Engineering, Hogeschool van Amsterdam</footer>
+</body>
+</html>

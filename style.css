@@ -162,3 +162,21 @@ p code, li code { color: var(--accent); }
 pre code { color: var(--ink); }
 
 ol { padding-left: 1.4rem; }
+
+video {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+details { margin: 1rem 0; }
+
+summary {
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+details pre { margin-top: 0.6rem; }
