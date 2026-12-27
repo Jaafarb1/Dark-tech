@@ -61,6 +61,7 @@
             <li><a href="#project">Kennismaking met Eye in the Sky</a></li>
             <li><a href="#onderzoek">Onderzoek naar beeldoverdracht</a></li>
             <li><a href="#techniek">Technische samenhang en beeldherkenning</a></li>
+            <li><a href="#rood-lampje">Onderzoek naar het rode lampje</a></li>
             <li><a href="#retrospective">Retrospective met Yuri</a></li>
             <li><a href="#feedback">Feedback van Yuri</a></li>
             <li><a href="#samenwerking">Samenwerking binnen het team</a></li>
@@ -375,7 +376,371 @@
         </section>
 
 
-        <!-- 5. RETROSPECTIVE -->
+        
+<section id="rood-lampje">
+
+    <h2>5. Onderzoek naar het rode lampje</h2>
+
+    <p>
+        Naast het technische onderzoek naar beeldoverdracht
+        hebben we binnen het project ook onderzoek gedaan
+        naar de manier waarop mensen reageren op mogelijke
+        surveillance in hun omgeving.
+    </p>
+
+    <p>
+        Met dit onderzoek wilden we achterhalen of een
+        eenvoudige constructie met een knipperend rood
+        lampje voldoende is om mensen het gevoel te geven
+        dat ze mogelijk worden bekeken of opgenomen.
+    </p>
+
+    <h3>Onderzoeksvraag</h3>
+
+    <blockquote>
+        Hoe reageren mensen op een apparaat met een
+        knipperend rood lampje dat eruitziet als een camera?
+    </blockquote>
+
+    <h3>Hypothese</h3>
+
+    <p>
+        Onze verwachting was dat het apparaat mensen
+        niet of nauwelijks zou opvallen.
+    </p>
+
+    <h3>Realisatie van het prototype</h3>
+
+    <p>
+        Voor dit onderzoek is een eenvoudige nepcamera
+        ontwikkeld. Hierbij is gebruikgemaakt van een
+        kartonnen doos, een ESP32-C3 en een rood LED-lampje.
+        Het lampje knipperde om de indruk te wekken dat
+        het apparaat actief was.
+    </p>
+
+    <ul>
+        <li>Kartonnen doos als behuizing.</li>
+        <li>ESP32-C3 als microcontroller.</li>
+        <li>Rood knipperend LED-lampje.</li>
+        <li>Opening die een cameralens moest voorstellen.</li>
+        <li>Tape voor het bevestigen van de onderdelen.</li>
+    </ul>
+
+    <div style="display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 12px;">
+
+        <figure style="margin: 0;">
+            <img src="bestanden/rood-lampje-bouw1.png"
+                 alt="Binnenkant van het kartonnen prototype"
+                 loading="lazy"
+                 style="width: 100%; aspect-ratio: 4/5; object-fit: cover;">
+            <figcaption>
+                De eerste opbouw van het prototype.
+            </figcaption>
+        </figure>
+
+        <figure style="margin: 0;">
+            <img src="bestanden/rood-lampje-bouw2.png"
+                 alt="Elektronische onderdelen in de kartonnen doos"
+                 loading="lazy"
+                 style="width: 100%; aspect-ratio: 4/5; object-fit: cover;">
+            <figcaption>
+                De ESP32-C3 en de bedrading.
+            </figcaption>
+        </figure>
+
+        <figure style="margin: 0;">
+            <img src="bestanden/rood-lampje-prototype.png"
+                 alt="Afgeronde nepcamera met rood LED-lampje"
+                 loading="lazy"
+                 style="width: 100%; aspect-ratio: 4/5; object-fit: cover;">
+            <figcaption>
+                Het uiteindelijke low-fidelity prototype.
+            </figcaption>
+        </figure>
+
+    </div>
+
+    <p>
+        Door gebruik te maken van eenvoudige materialen
+        kon het concept worden onderzocht zonder dat
+        hiervoor direct een volledig werkende camera
+        ontwikkeld hoefde te worden.
+    </p>
+
+    <h3>Test 1: Café Fest</h3>
+
+    <p>
+        In eerste instantie was het plan om het prototype
+        te plaatsen in Café Fest. Dit leek een geschikte
+        locatie omdat hier verschillende mensen samenkomen.
+    </p>
+
+    <p>
+        Bij aankomst bleek echter dat het te druk was
+        om de individuele reacties van bezoekers goed
+        te kunnen observeren. Hierdoor was deze locatie
+        minder geschikt voor het verzamelen van bruikbare
+        onderzoeksresultaten.
+    </p>
+
+    <figure>
+        <img src="bestanden/rood-lampje-cafe.png"
+             alt="Het prototype geplaatst in Café Fest"
+             loading="lazy"
+             style="max-width: 400px;">
+        <figcaption>
+            Het prototype op de eerste beoogde testlocatie.
+        </figcaption>
+    </figure>
+
+    <p>
+        Dit laat zien dat niet alleen het prototype,
+        maar ook de keuze van de testomgeving invloed
+        heeft op de kwaliteit van een onderzoek.
+    </p>
+
+    <h3>Test 2: Voetbalvereniging</h3>
+
+    <p>
+        Vervolgens heeft een groepsgenoot het prototype
+        meegenomen naar een voetbalvereniging. Het apparaat
+        werd voorafgaand aan de training geplaatst, zodat
+        de aanwezigen het uit zichzelf konden opmerken.
+    </p>
+
+    <figure>
+        <img src="bestanden/rood-lampje-voetbal.png"
+             alt="Het prototype op een gele pion bij de voetbalvereniging"
+             loading="lazy"
+             style="max-width: 400px;">
+        <figcaption>
+            De opstelling van het prototype bij de
+            voetbalvereniging.
+        </figcaption>
+    </figure>
+
+    <p>
+        Tijdens de jeugdtrainingen bleek dat verschillende
+        kinderen geïnteresseerd waren in de constructie.
+        Volgens het onderzoeksverslag kwam dit waarschijnlijk
+        vooral voort uit nieuwsgierigheid. De trainers en
+        ouders besteedden weinig aandacht aan het apparaat.
+    </p>
+
+    <p>
+        Tijdens de daaropvolgende voetbaltraining werd het
+        prototype aanvankelijk nauwelijks opgemerkt door
+        de groep van tien aanwezige spelers.
+    </p>
+
+    <p>
+        Dit veranderde toen iemand hardop vroeg of het
+        apparaat een camera was. Vanaf dat moment begonnen
+        verschillende personen te speculeren over de functie
+        en de eigenaar van het apparaat.
+    </p>
+
+    <h3>Waargenomen reacties</h3>
+
+    <ul>
+        <li>
+            Verschillende personen vroegen zich af
+            van wie het apparaat was.
+        </li>
+
+        <li>
+            Sommige personen vermoedden dat het apparaat
+            gebruikt werd om het voetbalveld te analyseren.
+        </li>
+
+        <li>
+            Enkele personen liepen naar het prototype
+            toe om het van dichterbij te bekijken.
+        </li>
+
+        <li>
+            Eén persoon draaide het apparaat richting
+            de muur, zodat het niet meer naar het
+            voetbalveld gericht stond.
+        </li>
+
+        <li>
+            De meerderheid dacht dat het een camera was.
+            Een enkeling dacht dat het een microfoon was.
+        </li>
+    </ul>
+
+    <p>
+        Hoewel het prototype geen echte camera of
+        microfoon bevatte, ontstond bij de aanwezigen
+        wel de indruk dat er iets werd opgenomen.
+    </p>
+
+    <h3>Resultaten en conclusie</h3>
+
+    <p>
+        De oorspronkelijke hypothese was dat het apparaat
+        mensen niet zou opvallen. Uit de observaties blijkt
+        dat dit gedeeltelijk overeenkomt met de resultaten.
+        In eerste instantie besteedden veel mensen namelijk
+        weinig aandacht aan het prototype.
+    </p>
+
+    <p>
+        Zodra iemand het apparaat opmerkte en de mogelijke
+        aanwezigheid van een camera benoemde, veranderde
+        de reactie van de groep. Mensen begonnen gezamenlijk
+        na te denken over de functie van het apparaat en
+        ondernamen in sommige gevallen actie.
+    </p>
+
+    <p>
+        Een belangrijk inzicht uit dit onderzoek is dat
+        een apparaat niet daadwerkelijk hoeft te filmen
+        om mensen het gevoel te geven dat er mogelijk
+        sprake is van surveillance.
+    </p>
+
+    <p>
+        Ook de onzekerheid over wie de eigenaar is en
+        waarom het apparaat aanwezig is, lijkt invloed
+        te hebben op de reacties van mensen.
+    </p>
+
+    <h3>Beperkingen van het onderzoek</h3>
+
+    <p>
+        De resultaten van dit onderzoek kunnen niet
+        zonder meer worden toegepast op alle bezoekers
+        van onze toekomstige installatie.
+    </p>
+
+    <ul>
+        <li>
+            De duidelijkste resultaten kwamen uit een
+            kleine en relatief vergelijkbare groep.
+        </li>
+
+        <li>
+            Het prototype was niet volledig overtuigend
+            als echte bewakingscamera.
+        </li>
+
+        <li>
+            De eerste testlocatie was te druk om
+            reacties goed te observeren.
+        </li>
+
+        <li>
+            Er is geen gecontroleerde vergelijking
+            gemaakt tussen een apparaat met en zonder
+            knipperend lampje.
+        </li>
+
+        <li>
+            De invloed van het lampje kan daardoor niet
+            volledig worden onderscheiden van de vorm
+            en plaatsing van het apparaat.
+        </li>
+    </ul>
+
+    <p>
+        Een aanvullende observatie uit het onderzoek was
+        dat het rode knipperende LED-lampje in de schemering
+        op een afstand van minstens 120 meter zichtbaar was.
+        Dit is een observatie uit het onderzoeksverslag en
+        geen resultaat van een gestandaardiseerde meting.
+    </p>
+
+    <h3>Relevantie voor Eye in the Sky</h3>
+
+    <p>
+        Dit onderzoek vind ik relevant voor ons project,
+        omdat het laat zien dat de ervaring van surveillance
+        niet uitsluitend afhankelijk is van de technische
+        mogelijkheden van een systeem.
+    </p>
+
+    <p>
+        Ook de uitstraling, zichtbaarheid en plaatsing
+        van technologie kunnen invloed hebben op hoe
+        mensen een installatie ervaren.
+    </p>
+
+    <p>
+        Daarnaast vond ik het interessant dat de reactie
+        van één persoon invloed had op de reacties van
+        anderen. Zodra iemand benoemde dat het apparaat
+        mogelijk een camera was, gingen andere aanwezigen
+        hier ook meer aandacht aan besteden.
+    </p>
+
+    <p>
+        Dit sluit aan bij de vraag hoe we binnen Eye in
+        the Sky niet alleen de gevolgde persoon, maar
+        ook de omstanders kunnen betrekken bij de
+        surveillance-ervaring.
+    </p>
+
+    <h3>Toepassing van Creative Technologist skills</h3>
+
+    <p>
+        Binnen dit groepsonderzoek zijn verschillende
+        Creative Technologist skills toegepast, waaronder
+        low-fidelity prototyping, technisch experimenteren,
+        observeren en kritisch reflecteren.
+    </p>
+
+    <p>
+        Voor mijn eigen ontwikkeling neem ik uit dit
+        onderzoek mee dat een eenvoudig prototype al
+        waardevolle inzichten kan opleveren. Het is niet
+        altijd nodig om eerst een volledig technisch
+        systeem te ontwikkelen voordat een concept
+        onderzocht kan worden.
+    </p>
+
+    <p>
+        Ook heb ik geleerd dat het belangrijk is om
+        kritisch te blijven kijken naar onderzoeksresultaten.
+        Wanneer iemand naar een apparaat kijkt, betekent
+        dit niet automatisch dat die persoon zich
+        daadwerkelijk bekeken voelt.
+    </p>
+
+    <h3>Ethische reflectie</h3>
+
+    <p>
+        Hoewel het prototype geen beelden of geluid
+        opnam, ontstond bij sommige personen wel de
+        indruk dat dit gebeurde.
+    </p>
+
+    <p>
+        Dit laat zien dat zelfs de suggestie van
+        surveillance invloed kan hebben op het gedrag
+        van mensen. Bij toekomstige onderzoeken vind ik
+        het daarom belangrijk om zorgvuldig om te gaan
+        met toestemming, privacy en het informeren
+        van deelnemers na afloop van een experiment.
+    </p>
+
+    <h3>Bewijsmateriaal</h3>
+
+    <p>
+        <a href="bestanden/onderzoek-rood-lampje.pdf"
+           target="_blank"
+           rel="noopener">
+            Bekijk het volledige onderzoek naar het
+            rode lampje (PDF)
+        </a>
+    </p>
+
+</section>
+
 
         <section id="retrospective">
 
